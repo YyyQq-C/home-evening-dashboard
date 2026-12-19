@@ -67,43 +67,22 @@ function applyDisplayPreferences(preferences) {
   renderHome();syncModel(false);
 }
 
-/** 读取某个窗口当前露出来的宽高，不采用被内容撑大的布局宽度。 */
-function visibleSize(target) {
-  const root=target.document.documentElement;
-  const view=target.visualViewport;
-  let width=root.clientWidth||target.innerWidth;
-  let height=root.clientHeight||target.innerHeight;
+/** 读取当前页面自己的可见尺寸，兼容独立打开和 HA iframe。 */
+function visibleSize() {
+  const root=document.documentElement;
+  const view=window.visualViewport;
+  let width=root.clientWidth||window.innerWidth;
+  let height=root.clientHeight||window.innerHeight;
   if(view&&view.width&&view.height) {
     width=Math.min(width,view.width);
     height=Math.min(height,view.height);
   }
   return {width,height};
 }
-/** 仪表盘 iframe 若被 100vw 撑宽，改成父页面真正可见的尺寸。 */
-function fitFrame() {
-  try {
-    const frame=window.frameElement;
-    if(!frame||window.parent===window) return null;
-    const visible=visibleSize(window.parent);
-    frame.style.position='fixed';
-    frame.style.left='0';
-    frame.style.top='0';
-    frame.style.width=`${visible.width}px`;
-    frame.style.height=`${visible.height}px`;
-    frame.style.maxWidth='none';
-    frame.style.border='0';
-    return visible;
-  } catch(error) {
-    console.warn('Evening screen parent viewport is unavailable');
-    return null;
-  }
-}
 /** 将 2000×1200 基准画布等比缩进当前可见区域。 */
 function resizeScreen() {
-  const parent=fitFrame();
-  const own=visibleSize(window);
-  const width=parent?Math.min(own.width,parent.width):own.width;
-  const height=parent?Math.min(own.height,parent.height):own.height;
+  // 外层 iframe 的位置和尺寸由 HA 管理，避免越过面板边界或被 Safari 裁剪。
+  const {width,height}=visibleSize();
   if(width<64||height<64) return;
   const scale=Math.min(width/2000,height/1200);
   screen.style.transform=`scale(${scale})`;
@@ -741,13 +720,10 @@ function requestModelReady() {frame.contentWindow.postMessage({channel:'ha-eveni
 frame.addEventListener('load',requestModelReady);
 requestModelReady();
 window.addEventListener('resize',resizeScreen);
-if(window.visualViewport) visualViewport.addEventListener('resize',resizeScreen);
-try {
-  if(window.parent&&window.parent!==window) {
-    window.parent.addEventListener('resize',resizeScreen);
-    if(window.parent.visualViewport) window.parent.visualViewport.addEventListener('resize',resizeScreen);
-  }
-} catch(error) {console.warn('Evening screen parent resize is unavailable');}
+window.addEventListener('pageshow',resizeScreen);
+if(window.visualViewport) window.visualViewport.addEventListener('resize',resizeScreen);
+// 切换页签或侧栏时面板可能单独改变尺寸，观察自身文档以便从隐藏状态重新布局。
+if(typeof ResizeObserver==='function')new ResizeObserver(resizeScreen).observe(document.documentElement);
 roomClimateSource.start();
 
 weather.start();

@@ -20,6 +20,12 @@
 
 独立家居控制页与原展示页内新增 Pad 操作分别配置，默认均只读。原模型按钮未全部接成实控；共享背景管理另需可选后端。完整区别见 [Pad 与界面更新](docs/07-Pad操作与界面更新.md)。
 
+## 2026-12-19 iframe 兼容性修复
+
+修复直接访问页面正常、在 HA 仪表盘的户型展示中可能空白或被裁剪的问题。现有 HA 仪表盘配置可以继续使用，已有安装只需备份并替换 `www/home-evening/app.js`，再强制刷新浏览器。
+
+Chrome 和 Playwright WebKit 的 2D/3D 户型及官方 HA 演示前端网页卡片测试均通过。macOS 原生 Safari 尚待实机验证。详见 [更新记录](CHANGELOG.md)。
+
 ## 2026-10-23 界面更新
 
 已同步 2D 灯光缓存与 transform 动画、上下切页和侧栏手势、概览卡片复用、电费日历和曲线稳定、摄像头缩放及大回放弹窗、主题统一、家电内容自适应，以及 Pad CPU 和 23 项显式映射操作。共享背景支持上传、删除、显示方式和轮换规则。
@@ -155,10 +161,20 @@ python -m http.server 8793 --bind 127.0.0.1 --directory www
 npm test
 ```
 
+开发电脑可另行运行 iframe 浏览器回归测试，覆盖独立页面、HA 面板的默认沙箱、尺寸变化、隐藏后恢复和 2D/3D 切换。电脑需要已安装 Chrome，首次运行时安装 Playwright 和 WebKit 测试浏览器。以下命令只在本地安装测试依赖、启动临时静态服务并生成临时截图，不连接真实 HA：
+
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install webkit
+npm run test:browser
+```
+
+WebKit 是 Safari 使用的浏览器内核，macOS Safari 本机测试需另行执行。测试默认离线运行，可通过环境变量 `IFRAME_TEST_HA_DEMO=1` 额外验证官方 HA 演示前端中的原生卡片。
+
 完整源码语法、JSON、默认配置及已知敏感模式检查需要 Python 3.14 和 Node.js。3.14 要求来自视频后端语法，不是网页运行要求：
 
 ```sh
-python tools/validate_package.py
+python -X utf8 tools/validate_package.py
 ```
 
 背景后端的图片与输入校验可在已安装 Pillow 的 Python 环境运行 `python -B tests/background_backend_test.py`，不加载 HA、不写图库。
@@ -167,6 +183,7 @@ python tools/validate_package.py
 
 - 更新前备份自己的 `site-config.js`、背景和仪表盘配置，不用默认空映射覆盖个人配置。
 - 页面空白，先查 `/local/` 路径和文件完整性；直接请求脚本或图片，确认不是 404 或登录页。
+- 若独立页面能够打开而 HA 户型展示空白，更新 `www/home-evening/app.js` 至 2026-12-19 iframe 兼容修复版，再强制刷新浏览器。页面会按 iframe 自身可用尺寸缩放，现有 `type: iframe` 和相对 URL 配置可以继续使用。
 - 设备全不可用，先查同源 iframe、准确实体和当前用户权限。
 - 模型亮灯但家里没动作，是因为原展示页仍模拟；实控入口是 `control.html`。
 - 换图没变化，先确认主题和序号，再处理缓存。项目不注册 Service Worker，额外缓存规则需按自己的环境处理。

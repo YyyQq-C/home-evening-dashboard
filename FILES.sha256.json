@@ -13,13 +13,13 @@
     },
     {
       "path": "CHANGELOG.html",
-      "bytes": 3925,
-      "sha256": "c842ef7cd650d05d0196fe57aeaa6106709009ae1e7245476bfb21515888bb1f"
+      "bytes": 5356,
+      "sha256": "9af691d7652ac31a8de9d139f6a45ecc638134fa71d29a09beeebcaa62441ed7"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 2368,
-      "sha256": "2666b16c7d50ec47592144f7ede9e06c8f5721c49b6e3bbc5f6ce12ce8643347"
+      "bytes": 3651,
+      "sha256": "9d39082ac265b489c166054da8e217223a2f64d56dfbf26e3d41e3d545247c22"
     },
     {
       "path": "configs/backgrounds.example.yaml",
@@ -528,13 +528,13 @@
     },
     {
       "path": "package.json",
-      "bytes": 324,
-      "sha256": "6f3fd5723a2bd5090e84c5cbd1dd2109a8d7bb18f792e89b12b5c2e5ed64db3b"
+      "bytes": 378,
+      "sha256": "9e1ef85c94cd72380e65895dc52223df6a69194b58c38a6a9c241765dd92a199"
     },
     {
       "path": "README.md",
-      "bytes": 10153,
-      "sha256": "04501af69cc580454da20b44708c90eea17d89732dad675c1334fd324324e1e5"
+      "bytes": 11604,
+      "sha256": "3d00df325e744ff81edb281fcd1c5257223b667cbf023dd75ff65ff2f9d573db"
     },
     {
       "path": "tests/background_backend_test.py",
@@ -545,6 +545,11 @@
       "path": "tests/control-actions.test.mjs",
       "bytes": 8594,
       "sha256": "a3db6fe5de24dbd288a6688b96bc90c374ac1d88bde03e4f9e9d5ede59eae645"
+    },
+    {
+      "path": "tests/iframe-browser.mjs",
+      "bytes": 11688,
+      "sha256": "5ecc61e018a9d7f98d20a4af1bbcc1a1c6c75364ab1295f290f8147e31d8372d"
     },
     {
       "path": "tests/showcase/ambient.test.mjs",
@@ -667,14 +672,74 @@
       "sha256": "9d149bdb5055d3cc5be8b861ec48ce5dc11c50a25fc9b0b2c5fd1f8461fc9066"
     },
     {
+      "path": "www/appliance-cards/appliance-card.css",
+      "bytes": 16154,
+      "sha256": "610f61cbded45402b823b87141e8f59858784f7974bdb3e638bdea472d101f94"
+    },
+    {
+      "path": "www/appliance-cards/appliance-card.js",
+      "bytes": 20118,
+      "sha256": "8c08ab65a84c2ce66e7f134b4594482853fd73612b75a976674d98291fdc72cd"
+    },
+    {
+      "path": "www/appliance-cards/appliance-cards.css",
+      "bytes": 27351,
+      "sha256": "bb179daedcbf946984af88db03da60ef88c5edf6ad42e91c4b012586c4ef33c0"
+    },
+    {
+      "path": "www/appliance-cards/assets/drinker.png",
+      "bytes": 703782,
+      "sha256": "b08bca9056e91ab403f31e167b9290a73f4872a06b3c07db1a400bcd0a0300c8"
+    },
+    {
+      "path": "www/appliance-cards/assets/fridge.png",
+      "bytes": 601004,
+      "sha256": "24a89813114bfe186ac0470051f71169a6ae67b814489e7de9b7cefbc194febc"
+    },
+    {
+      "path": "www/appliance-cards/assets/purifier.png",
+      "bytes": 343696,
+      "sha256": "aea49fdade2d760628355f7b438ec5ae228dd73e6c74a7267aa00f55c075e3ec"
+    },
+    {
+      "path": "www/appliance-cards/assets/washer.png",
+      "bytes": 706953,
+      "sha256": "0b67ee87c8816c2985826a0bdfab11c6dc0575015fe0664d3cea906d2250671a"
+    },
+    {
+      "path": "www/appliance-cards/card.html",
+      "bytes": 12465,
+      "sha256": "6ce1b72c628f529db79cf638821cf661b855dab0cd493247735fddd859fa6d2b"
+    },
+    {
+      "path": "www/appliance-cards/docs/cards.png",
+      "bytes": 151069,
+      "sha256": "ef1b6b02917916ee9f065112aa1925830123d43c847f198c69c4123de8c7b949"
+    },
+    {
+      "path": "www/appliance-cards/docs/detail.png",
+      "bytes": 432441,
+      "sha256": "d02d81049d8ce5c3a80cb33ea1b29f2362fa9ca648b5d9403cc24ebb681bffbc"
+    },
+    {
+      "path": "www/appliance-cards/index.html",
+      "bytes": 30241,
+      "sha256": "557973dc60d88c2fb2895e29e5ce81fcbc94b4d4a80fe8a2c5a622448fe8287a"
+    },
+    {
+      "path": "www/appliance-cards/README.md",
+      "bytes": 3862,
+      "sha256": "8ef565ba6a0643ecdabdd819eb64fd85d2b072e0e5380c5b28db86cfba6c7c77"
+    },
+    {
       "path": "www/home-evening/ambient.js",
       "bytes": 5363,
       "sha256": "4ad84d880c2df11dccc7582fe6c420e87eeed510effe277fa6d41404be142f39"
     },
     {
       "path": "www/home-evening/app.js",
-      "bytes": 54896,
-      "sha256": "7cbc1d6c722420c357c37061b26054b317df44b4e9e6f5eb76c69f3b22e11027"
+      "bytes": 54155,
+      "sha256": "4fdfb86a029add67eacdda34e66e493b5ba0a56499dccca397a14df0ad66a489"
     },
     {
       "path": "www/home-evening/appliance-data.js",
@@ -998,8 +1063,8 @@
     },
     {
       "path": "离线使用说明.html",
-      "bytes": 813090,
-      "sha256": "a84f94939948ddaede9c167d1fb21c54cff9bf5d3807d824c11dbab59f2be670"
+      "bytes": 814661,
+      "sha256": "841f195a7c89a2a409d6a318babc512eb433a93a6090566890757fdf8ea8375e"
     }
   ]
 }
